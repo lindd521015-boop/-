@@ -923,11 +923,11 @@
             { id: 428, name: "大狂亂橡皮貓",   img: "跑馬燈角色/anim_92_meraser.png",    frames: 17, cw: 107, ch: 154, h: 66, dur: 0.68 },
             { id: 550, name: "斗笠地藏",       img: "跑馬燈角色/anim_137_jizo.png",      frames: 13, cw: 102, ch: 135, h: 60, dur: 0.65 },
             { id: 26,  name: "覺醒姆特貓",     img: "跑馬燈角色/anim_25_bahamut.png",    frames: 19, cw: 204, ch: 180, h: 84, dur: 0.88 },
-            { id: 694, name: "漆黑魔女凱斯莉", img: "跑馬燈角色/anim_543_dark_kasli.png", frames: 14, cw: 151, ch: 180, h: 82, dur: 0.88 },
-            { id: 687, name: "祝祭聖女凱斯莉", img: "跑馬燈角色/anim_529_white_kasli.png",frames: 14, cw: 128, ch: 180, h: 78, dur: 0.88 },
-            { id: 613, name: "皇獸黑暗牙王",   img: "跑馬燈角色/anim_333_shadow_gao.png", frames: 14, cw: 229, ch: 180, h: 80, dur: 0.74 },
-            { id: 608, name: "白無垢御靈",     img: "跑馬燈角色/anim_318_mitama.png",     frames: 14, cw: 266, ch: 180, h: 78, dur: 0.90 },
-            { id: 762, name: "天命之王佛諾",   img: "跑馬燈角色/anim_690_phonoa.png",     frames: 14, cw: 129, ch: 180, h: 80, dur: 0.88 }
+            { id: 694, name: "漆黑魔女凱斯莉", img: "跑馬燈角色/anim_543_dark_kasli.png", frames: 18, cw: 151, ch: 180, h: 82, dur: 0.90 },
+            { id: 687, name: "祝祭聖女凱斯莉", img: "跑馬燈角色/anim_529_white_kasli.png",frames: 18, cw: 128, ch: 180, h: 78, dur: 0.90 },
+            { id: 613, name: "皇獸黑暗牙王",   img: "跑馬燈角色/anim_333_shadow_gao.png", frames: 18, cw: 232, ch: 180, h: 80, dur: 0.78 },
+            { id: 608, name: "白無垢御靈",     img: "跑馬燈角色/anim_318_mitama.png",     frames: 18, cw: 275, ch: 180, h: 78, dur: 0.90 },
+            { id: 762, name: "天命之王佛諾",   img: "跑馬燈角色/anim_690_phonoa.png",     frames: 18, cw: 123, ch: 180, h: 80, dur: 0.90 }
         ];
 
         function buildUnitHtml(u, dispH, delay) {
@@ -953,7 +953,21 @@
         var topStrip = document.getElementById("cat-parade-strip");
         if (topStrip) {
             var gHtml = buildGroupHtml(paradeCast, 1);
-            topStrip.innerHTML = '<div class="cat-parade-track">' + gHtml + gHtml + '</div>';
+            var track = document.createElement("div");
+            track.className = "cat-parade-track";
+            track.innerHTML = gHtml;
+            topStrip.innerHTML = "";
+            topStrip.appendChild(track);
+            var singleW = track.firstElementChild ? track.firstElementChild.getBoundingClientRect().width : 0;
+            var stripW = topStrip.clientWidth || 1560;
+            // 確保半組寬度永遠大於容器寬度，-50% 循環時右側絕不出現空白斷層
+            var perHalf = singleW > 0 ? Math.max(2, Math.ceil((stripW + 120) / singleW)) : 2;
+            var totalCopies = perHalf * 2;
+            track.innerHTML = new Array(totalCopies + 1).join(gHtml);
+            if (singleW > 0) {
+                var halfW = singleW * perHalf;
+                track.style.animationDuration = Math.max(24, Math.round(halfW / 44)) + "s";
+            }
         }
 
         if (!document.getElementById("cat-world-runner")) {

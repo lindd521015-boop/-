@@ -502,7 +502,7 @@ body[data-theme="dark"] {
     width: max-content;
     height: 100%;
     will-change: transform;
-    animation: cat-parade-scroll 34s linear infinite;
+    animation: cat-parade-scroll 64s linear infinite;
 }
 
 .cat-parade-strip:hover .cat-parade-track {
