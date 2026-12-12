@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <title>貓咪大戰爭非官方展示網</title>
-    
+    <link rel="icon" type="image/png" href="基本貓/0.png">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="theme-upgrade.css">
 </head>
@@ -185,9 +185,9 @@
                     <!-- 分頁切換與快速跳頁 -->
                     <div class="pagination">
                         <button id="prev-btn" class="page-btn" onclick="changeCatPage(-1)" disabled>上一頁</button>
-                        <span id="page-info">第 1 / 74 頁</span>
+                        <span id="page-info">第 1 / 60 頁</span>
                         <button id="next-btn" class="page-btn" onclick="changeCatPage(1)">下一頁</button>
-                        <input type="number" id="page-jump-input" min="1" max="111" placeholder="頁碼" onkeypress="if(event.key==='Enter') jumpToPage()">
+                        <input type="number" id="page-jump-input" min="1" max="60" placeholder="頁碼" onkeypress="if(event.key==='Enter') jumpToPage()">
                         <button class="page-btn" onclick="jumpToPage()">跳轉</button>
                     </div>
                 </div>
@@ -564,7 +564,7 @@
                 <a href="#" onclick="switchContent('about'); return false;">關於本站</a>
             </div>
             <div>貓咪大戰爭非官方粉絲網</div>
-            <div class="footer-meta">本網站為粉絲自製非官方資料庫，遊戲角色圖片與版權歸 PONOS . 所有。</div>
+            <div class="footer-meta">本網站為粉絲自製非官方資料庫，遊戲角色圖片與版權歸 PONOS Corp. 所有。</div>
         </div>
         
     </div>
@@ -1520,7 +1520,7 @@
                 allCats.push({
                     id: id,
                     rarity: f.name,
-                    img: "images/" + f.name + "/" + id + ".png",
+                    img: f.name + "/" + id + ".png",
                     fallbackImg: f.name + "/" + id + ".png",
                     name: entry ? entry[0] : "貓咪名稱",
                     aliases: entry ? entry[1] : ""
@@ -1912,8 +1912,8 @@
                 var cls = "detail-stage-card" + (idx === detailState.formIdx ? " active" : "");
                 var label = stageNames[idx] || ("形態" + (idx + 1));
                 var sName = (idx === 0) ? cat.name : (f.n || cat.name);
-                var fImg = f.img || cat.img;
-                var fFb = f.fb || cat.fallbackImg;
+                var fImg = f.fb || f.img || cat.img;
+                var fFb = f.img || cat.fallbackImg;
                 return '<button type="button" class="' + cls + '" onclick="selectDetailForm(' + idx + ')">' +
                     '<img src="' + escapeHtml(fImg) + '" alt="' + escapeHtml(sName) + '" onerror="this.onerror=null;this.src=\'' + escapeHtml(fFb) + '\';">' +
                     '<span class="detail-stage-label">' + label + '</span>' +
@@ -2039,8 +2039,8 @@
 
             var isMatMode = (detailState.mode === "materials");
             var displayFormName = (detailState.formIdx === 0) ? cat.name : (form.n || cat.name);
-            var heroImg = form.img || cat.img;
-            var heroFb = form.fb || cat.fallbackImg;
+            var heroImg = form.fb || form.img || cat.img;
+            var heroFb = form.img || cat.fallbackImg;
             var jpSub = (form.jp && form.jp !== displayFormName) ? ("日文：" + form.jp) : "";
             var evolSub = evolText ? ("進化條件：" + evolText) : "";
             var subLines = [jpSub, evolSub].filter(Boolean).join(" ｜ ");
@@ -2670,7 +2670,7 @@
 
             document.getElementById("enemy-detail-body").innerHTML =
                 '<div class="detail-hero">' +
-                    '<img src="' + escapeHtml(en.img) + '" alt="' + escapeHtml(en.name) + '" onerror="this.onerror=null;this.src=\'' + escapeHtml(en.fb) + '\';">' +
+                    '<img src="' + escapeHtml(en.fb || en.img) + '" alt="' + escapeHtml(en.name) + '" onerror="this.onerror=null;this.src=\'' + escapeHtml(en.img) + '\';">' +
                     '<div>' +
                         '<span class="detail-badge">敵人圖鑑 No.' + escapeHtml(en.no) + '</span>' +
                         '<h2 class="detail-title">' + escapeHtml(en.name) + '</h2>' +
@@ -2837,8 +2837,8 @@
             if (detail && detail.forms && detail.forms[formIdx]) {
                 var f = detail.forms[formIdx];
                 return {
-                    src: f.img || (cat ? cat.img : ""),
-                    fb: f.fb || (cat ? cat.fallbackImg : "")
+                    src: f.fb || f.img || (cat ? cat.img : ""),
+                    fb: f.img || (cat ? cat.fallbackImg : "")
                 };
             }
             if (cat) {
@@ -3475,8 +3475,8 @@
                         : "-";
                     var killText = Q[8] || "";
 
-                    var eImg = enObj ? enObj.img : "";
-                    var eFb = enObj ? enObj.fb : "";
+                    var eImg = enObj ? (enObj.fb || enObj.img) : "";
+                    var eFb = enObj ? enObj.img : "";
                     var imgTag = eImg
                         ? '<img class="stage-enemy-icon" src="' + escapeHtml(eImg) + '" alt="' + escapeHtml(eName) + '" title="點擊查看敵人倍率數值" onerror="if(!this.dataset.r){this.dataset.r=\'1\';this.src=\'' + escapeHtml(eFb) + '\';}" onclick="openStageEnemyPreview(' + eid + ',' + hpRaw + ',' + atkRaw + ',' + crownForModal + ')">'
                         : "-";
@@ -3520,7 +3520,7 @@
             document.getElementById("stage-modal-title").innerText = "敵人資訊：" + en.name + "（HP " + Math.round(hpScale * 100) + "% / ATK " + Math.round(atkScale * 100) + "%）";
             document.getElementById("stage-modal-body").innerHTML =
                 '<div style="display:flex;align-items:center;gap:14px;margin-bottom:12px;">' +
-                    '<img src="' + escapeHtml(en.img) + '" style="width:64px;height:64px;object-fit:contain;" onerror="if(!this.dataset.r){this.dataset.r=\'1\';this.src=\'' + escapeHtml(en.fb) + '\';}">' +
+                    '<img src="' + escapeHtml(en.fb || en.img) + '" style="width:64px;height:64px;object-fit:contain;" onerror="if(!this.dataset.r){this.dataset.r=\'1\';this.src=\'' + escapeHtml(en.img) + '\';}">' +
                     '<div><div style="font-weight:bold;font-size:16px;">' + escapeHtml(en.name) + ' <span style="font-size:12px;color:#7D6E6B;">(' + escapeHtml(en.jp || "") + ')</span></div>' +
                     '<div style="font-size:12.5px;color:#5D5350;margin-top:4px;">屬性：' + escapeHtml((en.tr || []).join("、") || "無") + ' ／ 攻擊類型：' + escapeHtml(en.type || "-") + '</div></div>' +
                 '</div>' +
